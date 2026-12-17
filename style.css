@@ -1,0 +1,128 @@
+
+/* 1. Reusable colours and spacing */
+:root {
+    --primary-color: #0B1F3A;
+    --secondary-color: #14B8A6;
+    --background-color: #F8FAFC;
+    --card-color: #FFFFFF;
+
+    --spacing-small: 8px;
+    --spacing-medium: 16px;
+    --spacing-large: 24px;
+}
+
+/* 2. Whole page */
+body {
+    background-color: var(--background-color);
+    font-family: 'Inter', Arial, sans-serif;
+    margin: 0;
+    padding: var(--spacing-medium);
+    color: var(--primary-color);
+}
+
+/* 3. Header */
+header {
+    text-align: center;
+    margin-bottom: var(--spacing-large);
+}
+
+header h1 {
+    color: var(--primary-color);
+}
+
+/* 4. Progress section */
+.stats-container {
+    background-color: var(--card-color);
+    padding: var(--spacing-large);
+    border-radius: 12px;
+    margin-bottom: var(--spacing-large);
+}
+
+.stats-cards {
+    display: flex;
+    gap: var(--spacing-medium);
+    justify-content: center;
+}
+
+/* 5. Progress cards */
+.stats-card {
+    background-color: var(--background-color);
+    padding: var(--spacing-medium);
+    border-radius: 12px;
+    flex: 1;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+/* 6. Habit section */
+.habit-container {
+    padding: var(--spacing-large);
+}
+
+.habit-cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--spacing-medium);
+}
+
+.habit-card {
+    background-color: var(--card-color);
+    padding: var(--spacing-large);
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    transition: box-shadow 0.3s ease;
+}
+
+.habit-card:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* 7. Habit headings */
+.habit-card h3 {
+    color: var(--primary-color);
+}
+
+/* 8. Buttons */
+button {
+    background-color: var(--secondary-color);
+    color: var(--card-color);
+    border: none;
+    padding: var(--spacing-small) var(--spacing-medium);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+button:hover {
+    background-color: var(--primary-color);
+}
+
+/* 9. Footer */
+footer {
+    text-align: center;
+    color: var(--primary-color);
+    padding: var(--spacing-large);
+}
+
+/* 10. Tablet layout */
+@media (max-width: 900px) {
+    .habit-cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* 11. Phone layout */
+@media (max-width: 600px) {
+    .stats-cards {
+        flex-direction: column;
+    }
+
+    .habit-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .stats-container,
+    .habit-container {
+        padding: var(--spacing-medium);
+    }
+}
